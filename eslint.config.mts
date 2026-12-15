@@ -6,6 +6,7 @@ export default defineConfig(
 	globalIgnores([
 		'node_modules',
 		'dist',
+		'test-vault/.obsidian',
 		'eslint.config.mts',
 		'esbuild.config.mjs',
 		'version-bump.mjs',
