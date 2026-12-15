@@ -1,0 +1,37 @@
+{
+	"name": "cook-journal",
+	"version": "1.0.0",
+	"description": "Scale recipe ingredients and match recipes to your pantry, inside your own Obsidian notes.",
+	"private": true,
+	"type": "module",
+	"main": "main.js",
+	"license": "MIT",
+	"engines": {
+		"node": ">=22.18"
+	},
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc && tsc -p tests && node esbuild.config.mjs production",
+		"test": "node --test \"tests/*.test.ts\"",
+		"lint": "eslint .",
+		"check": "npm run lint && npm test && npm run build",
+		"version": "node version-bump.mjs && git add manifest.json versions.json",
+		"test-vault": "npm run build && node copy-to-test-vault.mjs"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.39.5",
+		"@types/node": "^22.20.8",
+		"esbuild": "^0.28.2",
+		"eslint": "^9.39.5",
+		"eslint-plugin-obsidianmd": "^0.6.0",
+		"globals": "^17.15.0",
+		"jiti": "^2.7.0",
+		"obsidian": "^1.16.0",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.76.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/TimothyLuedtke/cook-journal.git"
+	}
+}

@@ -1,0 +1,54 @@
+.cook-journal-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2) var(--size-4-4);
+}
+
+.cook-journal-presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-1);
+}
+
+.cook-journal-controls label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.cook-journal-controls input[type="number"] {
+	width: 5em;
+}
+
+.cook-journal-controls input[type="checkbox"] {
+	margin: 0;
+}
+
+.cook-journal-note {
+	margin-block: var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.cook-journal-section {
+	margin-block: var(--size-4-4) var(--size-4-1);
+	font-weight: var(--font-semibold);
+}
+
+.cook-journal-scaler ul {
+	margin-block: 0;
+}
+
+.cook-journal-table {
+	overflow-x: auto;
+}
+
+.cook-journal-table table {
+	width: 100%;
+	margin-block: 0;
+}
+
+.cook-journal-error {
+	color: var(--text-error);
+}
