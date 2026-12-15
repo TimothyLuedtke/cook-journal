@@ -1,18 +1,21 @@
 # Cook Journal
 
-Scale recipes and see what you can cook with what you have, inside your own Obsidian notes.
+Scale recipes, see what you can cook with what you have, and log each time you cook, inside your own Obsidian notes.
 
-Cook Journal adds two blocks you can put in any note. Your recipes stay plain Markdown, and the plugin has no pages, planners or accounts of its own.
+Cook Journal adds three blocks you can put in any note. Your recipes stay plain Markdown, and the plugin has no pages, planners or accounts of its own.
 
 ![A recipe scaled to double, with its ingredients grouped by section](docs/scaler.png)
 
 ![Recipes you can make now and recipes missing one ingredient](docs/pantry.png)
+
+![A cooking log with two dated entries under a Log a cook button](docs/log.png)
 
 ## What it does
 
 - **Scales ingredients.** Choose ×0.5 to ×3 or type any amount. It handles fractions, ranges (`2 to 3 Tbsp`), joined amounts (`1 cup plus 3 Tbsp.`) and equivalents in brackets (`1 cup (240 g)`). Package sizes such as `2 (15-oz) cans` stay as they are.
 - **Converts to metric.** Cups, spoons, fluid ounces, ounces and pounds become millilitres and grams. Volumes stay volumes, so a cup of flour becomes 240 ml, not a weight.
 - **Matches your pantry.** Lists the recipes you can make now, the ones missing an ingredient or two, and what to buy next.
+- **Logs your cooking.** A short form adds a dated entry to the recipe: who made it, a rating, what you changed, how it went and what to do next time.
 
 ## Set it up
 
@@ -25,6 +28,7 @@ Cook Journal adds two blocks you can put in any note. Your recipes stay plain Ma
 | `servings` | Scaling | `4`, `6 to 8 servings` |
 | `main_ingredients` | Pantry matching | a list: `egg`, `butter` |
 | `cuisine`, `total_minutes` | Shown next to matches (optional) | `French`, `25` |
+| `tried` | Turned on when you log a cook (optional) | `false` |
 
 ```yaml
 ---
@@ -98,9 +102,37 @@ show: shopping
 
 The blocks update when you change your pantry or a recipe.
 
+### 5. Log what you cook
+
+Open a recipe and run **Log a cook** from the command palette. Fill in what you like and choose **Save**. The entry goes into the recipe as plain Markdown, newest first:
+
+```markdown
+## Cooking Log
+
+### 2026-12-15
+- **Made by:** Sam
+- **Rating:** 4/5
+- **Changes:** Half the sugar
+- **How it went:** Set well, a little sharp
+- **Next time:** Bake it 5 minutes longer
+```
+
+If the recipe has no `Cooking Log` heading, one is added at the end of the note. For a button in the recipe itself, put this block under the heading, or run **Insert cooking log button**:
+
+````markdown
+```recipe-log
+```
+````
+
+- **Photos:** add them under an entry the way you add any image in Obsidian.
+- **Editing:** entries are ordinary text, so change or delete them as you like. The plugin only ever adds new ones.
+- **Plain text:** what you type in the form is saved as plain text, so links and formatting typed there don't work. Add those in the note afterwards.
+- **Made by:** each device remembers the last name used.
+- **Tried:** if the recipe has a `tried` property that is off or empty, it's turned on. The `rating` property isn't touched.
+
 ### Settings
 
-You can change the recipe folder, recipe tag, pantry note and every property name. By default the plugin looks through the whole vault for notes tagged `recipe`.
+You can change the recipe folder, recipe tag, pantry note, cooking log heading and every property name. Clear the name of the `tried` property to stop the plugin changing it. By default the plugin looks through the whole vault for notes tagged `recipe`.
 
 ## How pantry matching works
 
@@ -112,7 +144,7 @@ The food lists are in English. It doesn't track amounts, so one egg counts the s
 
 ## Save recipes with Obsidian Web Clipper
 
-The [`web-clipper`](web-clipper) folder has two templates for [Obsidian Web Clipper](https://obsidian.md/clipper). They fill in the properties above from a recipe page and add the scaler.
+The [`web-clipper`](web-clipper) folder has two templates for [Obsidian Web Clipper](https://obsidian.md/clipper). They fill in the properties above from a recipe page and add the scaler and an empty cooking log.
 
 - `recipe.json` uses only the recipe data on the page. Add `main_ingredients` yourself afterwards.
 - `recipe-ai.json` also asks an AI model for `main_ingredients`, diet, difficulty and substitutions. Set up [Interpreter](https://obsidian.md/help/web-clipper/interpreter) first.
@@ -130,8 +162,8 @@ The templates remove HTML tags, backticks and code fences from everything they t
 ## Privacy
 
 - **Network:** none. The plugin never connects to the internet and collects nothing.
-- **Reads:** the properties and tags of notes in your vault, through Obsidian's own index.
-- **Writes:** its settings, in the plugin's `data.json`. It changes a note only when you run one of the **Insert** commands.
+- **Reads:** the properties and tags of notes in your vault, through Obsidian's own index. It reads a recipe's full text only to add a log entry.
+- **Writes:** its settings, in the plugin's `data.json`, and the last **Made by** name, in Obsidian's storage on your device. It changes a note only when you save a log entry or run one of the **Insert** commands.
 - **Safety:** text from notes is always shown as plain text. The plugin never runs code from a note, and it doesn't need Dataview.
 
 ## Compatibility

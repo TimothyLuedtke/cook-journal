@@ -1,4 +1,5 @@
 import { App, PluginSettingTab, SettingDefinition, SettingDefinitionItem } from 'obsidian';
+import { logHeading } from './cookingLog';
 import type CookJournalPlugin from './main';
 
 export interface CookJournalSettings {
@@ -11,6 +12,8 @@ export interface CookJournalSettings {
 	mainIngredientsProperty: string;
 	cuisineProperty: string;
 	totalMinutesProperty: string;
+	logHeading: string;
+	triedProperty: string;
 }
 
 export const DEFAULT_SETTINGS: CookJournalSettings = {
@@ -23,10 +26,12 @@ export const DEFAULT_SETTINGS: CookJournalSettings = {
 	mainIngredientsProperty: 'main_ingredients',
 	cuisineProperty: 'cuisine',
 	totalMinutesProperty: 'total_minutes',
+	logHeading: 'Cooking Log',
+	triedProperty: 'tried',
 };
 
-// These may be left empty; a property name may not.
-const OPTIONAL: (keyof CookJournalSettings)[] = ['recipeFolder', 'recipeTag', 'pantryNote'];
+// These may be left empty; the others may not.
+const OPTIONAL: (keyof CookJournalSettings)[] = ['recipeFolder', 'recipeTag', 'pantryNote', 'triedProperty'];
 
 /** Saved settings over the defaults, ignoring anything that isn't usable. */
 export function readSettings(saved: unknown): CookJournalSettings {
@@ -36,6 +41,7 @@ export function readSettings(saved: unknown): CookJournalSettings {
 		const value = (saved as Record<string, unknown>)[key];
 		if (typeof value === 'string' && (value.trim() || OPTIONAL.includes(key))) settings[key] = value.trim();
 	}
+	settings.logHeading = logHeading(settings.logHeading) || DEFAULT_SETTINGS.logHeading;
 	return settings;
 }
 
@@ -78,6 +84,16 @@ export class CookJournalSettingTab extends PluginSettingTab {
 				},
 			},
 			{
+				name: 'Cooking log heading',
+				desc: 'New entries go under this heading. If a recipe doesn\'t have it yet, it\'s added at the end of the note.',
+				control: {
+					type: 'text',
+					key: 'logHeading',
+					placeholder: DEFAULT_SETTINGS.logHeading,
+					validate: (value: string) => (logHeading(value) ? undefined : 'Enter a heading.'),
+				},
+			},
+			{
 				type: 'group',
 				heading: 'Property names',
 				items: [
@@ -87,6 +103,11 @@ export class CookJournalSettingTab extends PluginSettingTab {
 					propertyName('Main ingredients', 'In a recipe: the few foods that are compared with your pantry.', 'mainIngredientsProperty'),
 					propertyName('Cuisine', 'In a recipe: shown next to matching recipes.', 'cuisineProperty'),
 					propertyName('Total minutes', 'In a recipe: shown next to matching recipes.', 'totalMinutesProperty'),
+					{
+						name: 'Tried',
+						desc: 'In a recipe: a checkbox that logging a cook turns on, if the recipe has it. Leave empty to never change it.',
+						control: { type: 'text', key: 'triedProperty', placeholder: 'Don\'t change' },
+					},
 				],
 			},
 		];
