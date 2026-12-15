@@ -1,7 +1,7 @@
 {
 	"name": "cook-journal",
 	"version": "1.0.0",
-	"description": "Scale recipe ingredients and match recipes to your pantry, inside your own Obsidian notes.",
+	"description": "Scale recipe ingredients, match recipes to your pantry and log each time you cook, inside your own Obsidian notes.",
 	"private": true,
 	"type": "module",
 	"main": "main.js",

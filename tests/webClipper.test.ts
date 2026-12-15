@@ -19,9 +19,12 @@ for (const name of ['recipe.json', 'recipe-ai.json']) {
 		assert.ok(template.noteContentFormat.includes('```recipe-scaler\n```'));
 		assert.ok(!/dataview/i.test(text));
 	});
+	test(`${name} adds an empty cooking log`, () => {
+		assert.ok(template.noteContentFormat.includes('\n\n## Cooking Log\n```recipe-log\n```\n\n---\n'));
+	});
 	test(`${name} fills in the default property names`, () => {
 		const names = template.properties.map((property) => property.name);
-		for (const wanted of ['tags', 'ingredients', 'servings', 'main_ingredients', 'cuisine', 'total_minutes']) {
+		for (const wanted of ['tags', 'ingredients', 'servings', 'main_ingredients', 'cuisine', 'total_minutes', 'tried']) {
 			assert.ok(names.includes(wanted), wanted);
 		}
 	});

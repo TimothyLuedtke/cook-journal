@@ -52,3 +52,19 @@
 .cook-journal-error {
 	color: var(--text-error);
 }
+
+.cook-journal-log-field {
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--size-4-2);
+}
+
+.cook-journal-log-field textarea {
+	width: 100%;
+	resize: vertical;
+}
+
+.cook-journal-log-date {
+	height: var(--input-height);
+	padding-inline: var(--size-4-3);
+}

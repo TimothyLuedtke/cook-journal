@@ -3,7 +3,7 @@
 	"name": "Cook Journal",
 	"version": "1.0.0",
 	"minAppVersion": "1.13.0",
-	"description": "Scale recipe ingredients, switch them to metric and see which recipes match your pantry, inside your own notes.",
+	"description": "Scale recipe ingredients, see which recipes match your pantry and log each time you cook, inside your own notes.",
 	"author": "TimothyLuedtke",
 	"authorUrl": "https://github.com/TimothyLuedtke",
 	"isDesktopOnly": false
